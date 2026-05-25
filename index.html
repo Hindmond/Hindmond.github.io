@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>John Thomas Hindmon — Software Engineer & Game Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:    #0a1628;
+    --navy2:   #0f2040;
+    --navy3:   #162b52;
+    --blue:    #1a3d6e;
+    --blue2:   #2557a7;
+    --sky:     #4a90d9;
+    --gold:    #c9a84c;
+    --gold2:   #e8c46a;
+    --gold3:   #f5d98b;
+    --white:   #ffffff;
+    --offwhite:#f4f6fa;
+    --silver:  #c8d4e8;
+    --muted:   #7a90b0;
+    --border:  rgba(200,212,232,0.12);
+    --border2: rgba(200,212,232,0.22);
+    --mono: 'DM Mono', monospace;
+    --serif: 'Playfair Display', serif;
+    --sans: 'Inter', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--offwhite);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.75;
+    font-size: 16px;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 3.5rem;
+    background: rgba(10,22,40,0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--gold2);
+    letter-spacing: 0.12em;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold2); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 9rem 3.5rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  #hero::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -180px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(42,87,167,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  #hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 30%;
+    width: 1px; height: 40%;
+    background: linear-gradient(to bottom, transparent, var(--border2));
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 5rem;
+    max-width: 1140px;
+    margin: 0 auto;
+    width: 100%;
+    align-items: center;
+  }
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    margin-bottom: 1.6rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 36px; height: 1px;
+    background: var(--gold);
+  }
+  h1 {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: clamp(3rem, 5.5vw, 4.6rem);
+    line-height: 1.08;
+    color: var(--white);
+    margin-bottom: 0.3rem;
+  }
+  h1 .italic { font-style: italic; font-weight: 400; color: var(--gold2); }
+  .hero-sub {
+    font-size: 15.5px;
+    color: var(--silver);
+    line-height: 1.85;
+    margin: 1.6rem 0 2.8rem;
+    max-width: 520px;
+  }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.8rem 2rem;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: all 0.22s;
+    display: inline-block;
+    cursor: pointer;
+  }
+  .btn-primary { background: var(--gold); color: var(--navy); border: 1px solid var(--gold); font-weight: 500; }
+  .btn-primary:hover { background: var(--gold2); border-color: var(--gold2); }
+  .btn-ghost { background: transparent; color: var(--silver); border: 1px solid var(--border2); }
+  .btn-ghost:hover { border-color: var(--sky); color: var(--sky); }
+
+  /* Hero stats */
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border2);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .stat-box {
+    background: var(--navy2);
+    padding: 1.9rem 1.6rem;
+    transition: background 0.2s;
+  }
+  .stat-box:hover { background: var(--navy3); }
+  .stat-num {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 2.5rem;
+    color: var(--gold2);
+    line-height: 1;
+    margin-bottom: 0.45rem;
+  }
+  .stat-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* SECTIONS */
+  section { padding: 6.5rem 3.5rem; }
+  .section-inner { max-width: 1140px; margin: 0 auto; }
+  .section-header { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 3.8rem; }
+  .section-num { font-family: var(--mono); font-size: 10px; color: var(--gold); letter-spacing: 0.18em; }
+  h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(1.8rem, 3vw, 2.5rem); color: var(--white); }
+  h2 .ital { font-style: italic; font-weight: 400; color: var(--gold2); }
+  .section-line { flex: 1; height: 1px; background: var(--border); }
+
+  /* SKILLS */
+  #skills { background: var(--navy2); }
+  .skill-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
+  .skill-group {
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 1.75rem;
+    background: var(--navy);
+    transition: border-color 0.2s;
+  }
+  .skill-group:hover { border-color: var(--border2); }
+  .skill-group-title {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--sky);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .skill-group-title::before { content: ''; width: 5px; height: 5px; background: var(--sky); border-radius: 50%; display: inline-block; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 4px 11px;
+    border-radius: 2px;
+    border: 1px solid var(--border2);
+    color: var(--muted);
+    background: var(--navy2);
+    letter-spacing: 0.03em;
+  }
+  .tag.key {
+    border-color: rgba(201,168,76,0.35);
+    color: var(--gold3);
+    background: rgba(201,168,76,0.07);
+  }
+
+  /* EXPERIENCE */
+  .timeline { position: relative; padding-left: 0; }
+  .timeline::before {
+    content: ''; position: absolute;
+    left: 0; top: 10px; bottom: 0;
+    width: 1px; background: var(--border2);
+  }
+  .timeline-item { padding-left: 2.5rem; margin-bottom: 3.8rem; position: relative; }
+  .timeline-dot {
+    position: absolute; left: -5px; top: 9px;
+    width: 11px; height: 11px;
+    border-radius: 50%;
+    border: 2px solid var(--navy);
+  }
+  .dot-gold { background: var(--gold); }
+  .dot-blue { background: var(--sky); }
+  .dot-silver { background: var(--silver); }
+  .dot-muted { background: var(--muted); }
+  .job-meta { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.3rem; }
+  .job-title { font-family: var(--serif); font-weight: 700; font-size: 1.2rem; color: var(--white); }
+  .job-period { font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: 0.08em; }
+  .job-company { font-family: var(--mono); font-size: 11px; color: var(--gold); margin-bottom: 1rem; letter-spacing: 0.06em; }
+  .job-bullets { list-style: none; }
+  .job-bullets li { font-size: 14px; color: var(--silver); padding: 0.3rem 0 0.3rem 1.25rem; position: relative; line-height: 1.7; }
+  .job-bullets li::before { content: '→'; position: absolute; left: 0; color: var(--border2); font-size: 12px; top: 0.35rem; }
+  .metric { color: var(--gold2); font-family: var(--mono); font-size: 12px; font-weight: 500; }
+
+  /* PROJECTS */
+  #projects { background: var(--navy2); }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(480px, 1fr)); gap: 1.5rem; }
+  .project-card {
+    background: var(--navy);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 2rem;
+    transition: border-color 0.22s, transform 0.22s;
+    position: relative; overflow: hidden;
+  }
+  .project-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; }
+  .project-card:nth-child(1)::before { background: var(--gold); }
+  .project-card:nth-child(2)::before { background: var(--sky); }
+  .project-card:nth-child(3)::before { background: var(--silver); }
+  .project-card:nth-child(4)::before { background: var(--blue2); }
+  .project-card:hover { border-color: var(--border2); transform: translateY(-2px); }
+  .project-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.4rem; }
+  .project-name { font-family: var(--serif); font-weight: 700; font-size: 1.3rem; color: var(--white); }
+  .project-badge { font-family: var(--mono); font-size: 10px; padding: 3px 9px; border-radius: 2px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .badge-game { background: rgba(201,168,76,0.1); color: var(--gold2); border: 1px solid rgba(201,168,76,0.25); }
+  .badge-tool { background: rgba(74,144,217,0.1); color: var(--sky); border: 1px solid rgba(74,144,217,0.25); }
+  .badge-infra { background: rgba(200,212,232,0.08); color: var(--silver); border: 1px solid rgba(200,212,232,0.18); }
+  .project-type { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-bottom: 1rem; }
+  .project-desc { font-size: 14px; color: var(--silver); line-height: 1.78; margin-bottom: 1.25rem; }
+  .project-highlights { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1.25rem; }
+  .highlight { font-family: var(--mono); font-size: 11px; color: var(--muted); display: flex; align-items: flex-start; gap: 0.5rem; line-height: 1.5; }
+  .highlight::before { content: '◆'; color: var(--gold); font-size: 7px; margin-top: 3px; flex-shrink: 0; }
+  .project-stack { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+  /* EDUCATION */
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .edu-card { border: 1px solid var(--border); border-radius: 3px; padding: 2rem; background: var(--navy2); }
+  .edu-degree { font-family: var(--serif); font-size: 1.15rem; font-weight: 700; color: var(--white); margin-bottom: 0.3rem; }
+  .edu-school { font-family: var(--mono); font-size: 11px; color: var(--gold); margin-bottom: 0.8rem; letter-spacing: 0.06em; }
+  .edu-detail { font-size: 13.5px; color: var(--silver); margin-bottom: 0.35rem; line-height: 1.6; }
+  .edu-detail em { font-style: italic; color: var(--muted); }
+  .edu-badge {
+    display: inline-block; margin-top: 0.8rem;
+    font-family: var(--mono); font-size: 11px;
+    padding: 4px 12px; border-radius: 2px;
+    background: rgba(201,168,76,0.1);
+    color: var(--gold2);
+    border: 1px solid rgba(201,168,76,0.25);
+  }
+  .certs-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+  .cert-item { display: flex; gap: 1rem; align-items: flex-start; padding: 1.25rem; border: 1px solid var(--border); border-radius: 3px; background: var(--navy2); }
+  .cert-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 1px; }
+  .cert-name { font-size: 13.5px; color: var(--offwhite); font-weight: 400; margin-bottom: 0.2rem; line-height: 1.5; }
+  .cert-issuer { font-family: var(--mono); font-size: 10px; color: var(--muted); }
+
+  /* CONTACT */
+  #contact { background: var(--navy2); }
+  .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5rem; align-items: start; }
+  .contact-text h3 { font-family: var(--serif); font-weight: 400; font-size: 2rem; margin-bottom: 1.1rem; line-height: 1.25; color: var(--white); }
+  .contact-text h3 em { font-style: italic; color: var(--gold2); }
+  .contact-text p { color: var(--silver); font-size: 15px; line-height: 1.82; margin-bottom: 1.25rem; }
+  .contact-links { display: flex; flex-direction: column; gap: 0.85rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    background: var(--navy);
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+    color: var(--offwhite);
+  }
+  .contact-link:hover { border-color: var(--gold); background: var(--navy3); }
+  .contact-link-icon { width: 38px; height: 38px; border-radius: 3px; background: var(--navy2); display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+  .contact-link-label { font-family: var(--mono); font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 2px; }
+  .contact-link-value { font-size: 14px; color: var(--offwhite); }
+
+  /* FOOTER */
+  footer {
+    padding: 1.75rem 3.5rem;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  footer p { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.06em; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-eyebrow { animation: fadeUp 0.55s ease both; }
+  h1 { animation: fadeUp 0.55s 0.1s ease both; }
+  .hero-sub { animation: fadeUp 0.55s 0.2s ease both; }
+  .hero-cta { animation: fadeUp 0.55s 0.3s ease both; }
+  .hero-stats { animation: fadeUp 0.55s 0.38s ease both; }
+
+  /* RESPONSIVE */
+  @media (max-width: 800px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    section { padding: 4rem 1.5rem; }
+    #hero { padding: 7rem 1.5rem 3rem; }
+    .hero-grid, .edu-grid, .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .hero-stats { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">JTH_</span>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-eyebrow">Software Engineer · Game Developer · CS Researcher</div>
+      <h1>John Thomas<br><span class="italic">Hindmon</span></h1>
+      <p class="hero-sub">
+        10+ years building systems that scale — from distributed IoT pipelines processing 500K+ daily events to procedurally-generated dungeon crawlers reaching 9,500 downloads in 45 days. Currently pursuing an M.S. in Computer Science at Louisiana Tech, researching real-time simulation and procedural content generation.
+      </p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="#contact" class="btn btn-ghost">Get In Touch</a>
+      </div>
+    </div>
+    <div>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="stat-num">10+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">3.91</div>
+          <div class="stat-label">M.S. GPA</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">9.5K</div>
+          <div class="stat-label">Game Downloads</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">80+</div>
+          <div class="stat-label">SaaS Clients Served</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">61%</div>
+          <div class="stat-label">Incident Rate Reduction</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">4.8★</div>
+          <div class="stat-label">itch.io Rating</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2>Core <span class="ital">Skills</span></h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="skill-groups">
+      <div class="skill-group">
+        <div class="skill-group-title">Languages</div>
+        <div class="skill-tags">
+          <span class="tag key">Python</span><span class="tag key">C/C++</span>
+          <span class="tag key">GDScript</span><span class="tag key">JavaScript/TS</span>
+          <span class="tag">Rust</span><span class="tag">SQL</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Game Development</div>
+        <div class="skill-tags">
+          <span class="tag key">Godot 4</span><span class="tag">GLSL Shaders</span>
+          <span class="tag">Procedural Gen</span><span class="tag">Physics Simulation</span>
+          <span class="tag">AnimationTree</span><span class="tag">itch.io</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Backend & APIs</div>
+        <div class="skill-tags">
+          <span class="tag key">FastAPI</span><span class="tag key">Django</span>
+          <span class="tag">Node.js/Express</span><span class="tag">WebSockets</span>
+          <span class="tag">gRPC</span><span class="tag">PostgreSQL</span>
+          <span class="tag">MongoDB</span><span class="tag">Redis</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">DevOps & Cloud</div>
+        <div class="skill-tags">
+          <span class="tag key">Docker</span><span class="tag">GitHub Actions</span>
+          <span class="tag">AWS (EC2/S3/Lambda)</span><span class="tag">Terraform</span>
+          <span class="tag">Linux</span><span class="tag">Bash</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">CS Theory & Systems</div>
+        <div class="skill-tags">
+          <span class="tag">Algorithms & DS</span><span class="tag">OS Internals</span>
+          <span class="tag">Compilers</span><span class="tag">Parallel Computing</span>
+          <span class="tag">Computational Geometry</span><span class="tag">Memory Management</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Tools & Creative</div>
+        <div class="skill-tags">
+          <span class="tag">Blender</span><span class="tag">Aseprite</span>
+          <span class="tag">OpenGL</span><span class="tag">Noise Functions</span>
+          <span class="tag">Kafka</span><span class="tag">ClickHouse</span><span class="tag">Grafana</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2>Work <span class="ital">Experience</span></h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot dot-gold"></div>
+        <div class="job-meta">
+          <span class="job-title">Software Engineer II</span>
+          <span class="job-period">Jan 2019 – Present</span>
+        </div>
+        <div class="job-company">Digi-Net Technologies · Monroe, LA (Hybrid)</div>
+        <ul class="job-bullets">
+          <li>Architect & maintain Python backend services + REST APIs for a SaaS platform serving <span class="metric">80+ government & utility clients</span> across Louisiana & Mississippi</li>
+          <li>Designed real-time WebSocket pipeline processing <span class="metric">500K+ daily IoT telemetry events</span> — reduced ingestion latency from 8s to <span class="metric">&lt;400ms</span></li>
+          <li>Refactored monolithic Django app into modular services — cut CI/CD build time by <span class="metric">47%</span></li>
+          <li>Automated regression suites (Pytest, Playwright) raised coverage from 54% to <span class="metric">89%</span>, reducing production incidents by <span class="metric">61%</span></li>
+          <li>Rust systems work on log-parsing engine: <span class="metric">3.2x faster</span> than Python baseline</li>
+          <li>Parallelized batch reporting job using Python multiprocessing: <span class="metric">4.5 hours → 38 minutes</span></li>
+          <li>Mentors 3 junior developers; leads internal CS fundamentals study group</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot dot-blue"></div>
+        <div class="job-meta">
+          <span class="job-title">Software Developer</span>
+          <span class="job-period">Jun 2014 – Dec 2018</span>
+        </div>
+        <div class="job-company">BancorpSouth Technology Division · Monroe, LA</div>
+        <ul class="job-bullets">
+          <li>Built financial tooling & web applications serving <span class="metric">400K+ account holders</span> across the southeastern US</li>
+          <li>Python ETL pipeline consolidated 5 legacy banking systems into a unified PostgreSQL data warehouse</li>
+          <li>Fraud alert microservice contributed to a <span class="metric">22% reduction</span> in undetected fraud chargebacks</li>
+          <li>Migrated 14 internal tools from jQuery/PHP to React + Django REST — page loads improved by <span class="metric">58%</span></li>
+          <li>Championed secure coding standards across a 12-person team; obtained CompTIA Security+</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot dot-silver"></div>
+        <div class="job-meta">
+          <span class="job-title">Junior Software Developer / Systems Programmer</span>
+          <span class="job-period">Mar 2010 – May 2014</span>
+        </div>
+        <div class="job-company">Ouachita Valley Data Systems · West Monroe, LA</div>
+        <ul class="job-bullets">
+          <li>Built business automation tools in Python & C for SMEs across northeast Louisiana</li>
+          <li>Maintained Linux (Debian) server environments; shell scripting for backup & monitoring</li>
+          <li>C extensions for Python data processing improved throughput on large CSVs by <span class="metric">4.1x</span></li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot dot-muted"></div>
+        <div class="job-meta">
+          <span class="job-title">IT Support Analyst / CS Intern</span>
+          <span class="job-period">May 2004 – Feb 2010</span>
+        </div>
+        <div class="job-company">CenturyTel (now Lumen) · Monroe, LA</div>
+        <ul class="job-bullets">
+          <li>Technical support & scripting for internal systems teams; automated network inventory reporting</li>
+          <li>Self-studied C++, OpenGL fundamentals & game engine architecture — foundation for later game dev work</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2>Key <span class="ital">Projects</span></h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-name">CavernBreath</div>
+          <span class="project-badge badge-game">Game</span>
+        </div>
+        <div class="project-type">2D Roguelike Dungeon Crawler · Godot 4 / GDScript</div>
+        <p class="project-desc">Full roguelike built in Godot 4 with a constraint-satisfaction procedural dungeon generator derived from M.S. thesis research. Features hierarchical FSM enemy AI, custom pixel-art GLSL lighting, and a FastAPI/PostgreSQL cloud leaderboard backend.</p>
+        <div class="project-highlights">
+          <span class="highlight">9,500+ itch.io downloads in first 45 days</span>
+          <span class="highlight">4.8/5.0 community rating · Featured "New & Popular"</span>
+          <span class="highlight">3,000+ concurrent WebSocket sessions at peak</span>
+          <span class="highlight">RL agent (stable-baselines3) used to tune enemy parameters</span>
+        </div>
+        <div class="project-stack">
+          <span class="tag">Godot 4</span><span class="tag">GDScript</span><span class="tag">GLSL</span>
+          <span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">WebSockets</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-name">StellarFault</div>
+          <span class="project-badge badge-game">Game</span>
+        </div>
+        <div class="project-type">3D Sci-Fi Platformer · Godot 4 / GDScript / C#</div>
+        <p class="project-desc">Full 3D sci-fi platformer combining GDScript gameplay logic with C# performance modules via Godot's cross-language bindings. Features modular level streaming, holographic GLSL shaders, a branching dialogue system with 150+ story nodes, and cloud progression sync.</p>
+        <div class="project-highlights">
+          <span class="highlight">Level streaming with &lt;200ms stutter on mid-range hardware</span>
+          <span class="highlight">Custom GLSL: shield distortion & planet-curvature horizon shader</span>
+          <span class="highlight">Go microservice + Redis for player state · AWS S3/CloudFront assets</span>
+        </div>
+        <div class="project-stack">
+          <span class="tag">Godot 4</span><span class="tag">C#</span><span class="tag">GLSL</span>
+          <span class="tag">Blender</span><span class="tag">Go</span><span class="tag">Redis</span><span class="tag">AWS S3</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-name">AlgoViz</div>
+          <span class="project-badge badge-tool">Open Source</span>
+        </div>
+        <div class="project-type">Interactive Algorithm Visualizer · Python / WebAssembly</div>
+        <p class="project-desc">Browser-runnable algorithm visualizer compiled to WebAssembly via Pyodide. Supports 22 algorithms across 6 categories with animated state transitions. Adopted by two ULM CS professors as a supplementary classroom resource.</p>
+        <div class="project-highlights">
+          <span class="highlight">22 algorithms · 6 categories (sort, graph, DP, and more)</span>
+          <span class="highlight">14-minute average student session — strong pedagogical engagement</span>
+          <span class="highlight">Open-sourced; actively used in university classrooms</span>
+        </div>
+        <div class="project-stack">
+          <span class="tag">Python</span><span class="tag">Pygame</span><span class="tag">Pyodide</span>
+          <span class="tag">WebAssembly</span><span class="tag">React</span><span class="tag">FastAPI</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-name">NetPulse</div>
+          <span class="project-badge badge-infra">Infrastructure</span>
+        </div>
+        <div class="project-type">Distributed Log Analytics Platform · Python / Rust / Kafka</div>
+        <p class="project-desc">Distributed log ingestion and analytics platform processing 50M+ structured events per day. Rust-powered parsing engine achieves 1.8GB/s sustained throughput. Real-time Grafana dashboards enable anomaly detection within seconds of occurrence.</p>
+        <div class="project-highlights">
+          <span class="highlight">50M+ log events/day · sub-second OLAP queries via ClickHouse</span>
+          <span class="highlight">1.8GB/s Rust parse throughput — 3.2x faster than Python baseline</span>
+          <span class="highlight">Real-time Grafana anomaly detection dashboards</span>
+        </div>
+        <div class="project-stack">
+          <span class="tag">Python</span><span class="tag">Rust</span><span class="tag">Kafka</span>
+          <span class="tag">ClickHouse</span><span class="tag">Docker</span><span class="tag">Grafana</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2>Education & <span class="ital">Certifications</span></h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="edu-grid" style="margin-bottom: 2rem;">
+      <div class="edu-card">
+        <div class="edu-degree">M.S. Computer Science</div>
+        <div class="edu-school">Louisiana Tech University · Ruston, LA · 2024–2026</div>
+        <div class="edu-detail">Specialization: Real-Time Systems & Procedural Content Generation</div>
+        <div class="edu-detail">Thesis: <em>"Adaptive Procedural Level Generation Using Constraint-Satisfaction Algorithms in 2D Game Environments"</em></div>
+        <div class="edu-detail">Coursework: Advanced Algorithms, Compilers, Real-Time OS, ML, Parallel Computing, Computer Graphics</div>
+        <span class="edu-badge">GPA: 3.91 / 4.0</span>
+      </div>
+      <div class="edu-card">
+        <div class="edu-degree">B.S. Computer Science</div>
+        <div class="edu-school">University of Louisiana Monroe · Monroe, LA · 2000–2004</div>
+        <div class="edu-detail">Minor: Mathematics</div>
+        <div class="edu-detail">Dean's List — 6 semesters · Graduated Cum Laude</div>
+        <div class="edu-detail">Senior Capstone: Compiler Design for a Subset of C</div>
+        <span class="edu-badge">Cum Laude</span>
+      </div>
+    </div>
+    <div class="certs-list">
+      <div class="cert-item"><div class="cert-icon">☁️</div><div><div class="cert-name">AWS Certified Developer – Associate</div><div class="cert-issuer">Amazon Web Services · 2022</div></div></div>
+      <div class="cert-item"><div class="cert-icon">🔐</div><div><div class="cert-name">CompTIA Security+</div><div class="cert-issuer">CompTIA · 2017</div></div></div>
+      <div class="cert-item"><div class="cert-icon">🎮</div><div><div class="cert-name">Godot Engine — Advanced GDScript & Game Architecture</div><div class="cert-issuer">Udemy / GDQuest · 2023</div></div></div>
+      <div class="cert-item"><div class="cert-icon">⚙️</div><div><div class="cert-name">Rust Programming: From Zero to Systems Engineer</div><div class="cert-issuer">Coursera / Duke University · 2023</div></div></div>
+      <div class="cert-item"><div class="cert-icon">🧠</div><div><div class="cert-name">Machine Learning Specialization</div><div class="cert-issuer">Coursera / Andrew Ng / Stanford Online · 2024</div></div></div>
+      <div class="cert-item"><div class="cert-icon">🎤</div><div><div class="cert-name">Talk: "GDScript at Scale — Large Godot Projects Like a Software Engineer"</div><div class="cert-issuer">Gulf South Game Dev Meetup, New Orleans · 2024</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2>Get In <span class="ital">Touch</span></h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="contact-inner">
+      <div class="contact-text">
+        <h3>Open to full-time, contract,<br>and <em>remote</em> opportunities.</h3>
+        <p>Whether you're building distributed systems, game engines, or anything in between — I'd love to connect. Portfolio, open-source projects, and playable game demos available on request.</p>
+        <p style="font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 0.08em;">West Monroe, Louisiana, USA</p>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:hindmon1121@outlook.com" class="contact-link">
+          <div class="contact-link-icon">✉️</div>
+          <div><div class="contact-link-label">Email</div><div class="contact-link-value">hindmon1121@outlook.com</div></div>
+        </a>
+        <a href="https://github.com/Hindmond" class="contact-link" target="_blank" rel="noopener">
+          <div class="contact-link-icon">⌨️</div>
+          <div><div class="contact-link-label">GitHub</div><div class="contact-link-value">github.com/Hindmond</div></div>
+        </a>
+        <a href="https://itch.io" class="contact-link" target="_blank" rel="noopener">
+          <div class="contact-link-icon">🎮</div>
+          <div><div class="contact-link-label">itch.io</div><div class="contact-link-value">CavernBreath & StellarFault</div></div>
+        </a>
+        <a href="https://linkedin.com" class="contact-link" target="_blank" rel="noopener">
+          <div class="contact-link-icon">💼</div>
+          <div><div class="contact-link-label">LinkedIn</div><div class="contact-link-value">John Thomas Hindmon</div></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 John Thomas Hindmon · West Monroe, Louisiana</p>
+  <p style="color: var(--muted);">hindmon1121@outlook.com</p>
+</footer>
+
+</body>
+</html>
